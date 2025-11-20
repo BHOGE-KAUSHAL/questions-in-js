@@ -1,85 +1,93 @@
-// QUESTIONS ON FUNCTION & ARRAY 
-// ### LEVEL-1
-//1. write a function sayHello() that prints "hello javascript".
+// QUES  ON FUNCTION & ARRAY LEVEL -2
+// 1. write a higher oder function runTwice(fn) that takes another function and executes it two times.
 
-function sayHello(){
-console.log("hello javascript");
+function runTwice(fn){
+    fn()
+    fn()
 }
-sayHello()
+runTwice(function(){
+    console.log("hello");
+});
 
-//2. create a function add(a,b)that return there sum and log the result.
-function add(a,b){
- return a + b;
+// 2. create pure function that always return the same output for given input and one impure function using a global variable .
+function pure(a,b){
+    console.log(a+b);
 }
-let ans = add(10,15);
-console.log(ans); 
-
-//3.write a function with a default parameter name ="Guest" that prints "hi <name>".
-function greeting(guest ="Guest"){
-   console.log(`hi ${guest}`)
+pure(1,2);
+pure(1,2); 
+let global = 0;
+function impure(a){
+ global++;
+console.log(a + global);
 }
-greeting();
+impure(2);
+impure(2);
 
-// 4.  use rest parameter to make a function that adds unlimited number.
- // by using reduce function .
-
-// function addUnlimited(...nums){
-//     let ans = nums.reduce(function (acc , val){
-//         return acc + val ;
-
-//     },1);
-//     console.log(ans); 
-// } 
-// addUnlimited(1,2,3,4,5,6);
-
-// by using forEach 
-
-function addUnlimited(...nums) {
- let sum = 0;
-  nums.forEach(function (val){
-  sum = sum + val;
- });
- console.log(sum);
+// 3. write a function that uses object destructuring inside parameter to extract and print name and age.
+function abcd({name , age}){
+console.log(name, age );
 } 
-addUnlimited(1,2,3);
+abcd({name:"kaushal",age :"21"});
+//4. Demonstrate the difference between normal function and arrow function when used as object method (this issue ).
 
-//5. create an IIFE that print "I run instantly !".
-(function(){
-    console.log("I run instantly !");
-})();
+let obj={
+ name :"KB",
+ fnc: function(){
+    console.log(this);
+ },
+ fnc2: ()=>{
+    console.log(this);
+ }
+};
+obj.fnc();
+obj.fnc2();
 
-// 6. make a nested function where the inner one prints a variable from the outer one.
-function parent(){
-    let a = 12;
-    function child(){
-        console.log(a);
-    }
-    child();
-}
-parent();
- 
-//7. create an array of 5 fruits. add one at the end and remove one from beginning .
+// 5 . given an array of number , use map() to create a new array where each number is squared .
+let array=[1,2,3,4,5,6];
+let newArr = array.map(function(val){
+    return val * val ;
+});
+console.log(newArr);
 
-let arr=["apple", "guava","mango", "grapes","banana"];
-arr.push("pear");
-arr.unshift("orange");
-console.log(arr);
-//8. use a for loop to print all elements of an array .
-arr=["apple", "guava","mango", "grapes","banana"];
-for(let i=0 ;i<arr.length;i++){
-    console.log(arr[i]);
-}
+// 6. use filter() to get only even number from an array .
+let arr = [1,2,3,4,5,6,7,8,9];
+let newarr = arr.filter(function (val){
+    return val % 2 !== 0;
+});
+console.log(newarr);
 
-//9. create an object person with keys name, age, city and print each key's value.
-let obj ={
+// 7. use reduce() to find the total salary from an array of number [1000,2000, 3000].
+let salary = [10000,20000,30000];
+let ans = salary.reduce(function(acc,val){
+    return acc + val;
+},0);
+console.log(ans);
+// 8. create an array of name and use some() and every () to test a condition (eg., all name longer than 3 chars).
+let names = ["pol", "om", "ali","shanti"];
+let ans1 = names.every(function(val){
+    return val.length > 3 ;
+});
+let names2 = ["pol", "om", "ali","shanti"];
+let ans2 = names.every(function(val){
+    return val.length > 3 ;
+});
+//9. create an object user and test the behaviour  of object.freeze() and object.seal() by adding /changing keys.
+let user ={
     name:"kaushal",
     age:"21",
-    city:"pune",
+    email:"kb@gmail.com"
 };
-for ( let key in obj){
-    console.log(obj[key]);
-}
-// 10 . use setTimeout () to log "time's up! " after 2 second .
-setTimeout(function(){
-    console.log("Time's up");
-},2000);
+Object.freeze(user);
+user.name ="bhoge";
+user.social ="instgram";
+
+// 10. create a nested object (user -> address -> city) and access the city name inside it.
+let obj1={
+  user:{
+    name:"hulk",
+    address:{
+     city:"bhopal",
+    },
+  },
+};
+let{city}= obj.user.address;
